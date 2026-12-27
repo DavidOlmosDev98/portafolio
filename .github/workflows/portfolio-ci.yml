@@ -1,0 +1,29 @@
+name: Portfolio CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: apps/frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/frontend/package-lock.json
+      - run: npm install --global npm@11.19.1
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: node scripts/smoke.mjs
+      - run: npm audit --omit=dev --audit-level=high

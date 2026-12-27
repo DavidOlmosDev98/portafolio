@@ -1836,3 +1836,45 @@ button,input {
   .window-frame, .application-icon, .dock-button { transition: none !important; }
   .cursor { animation: none !important; }
 }
+
+/* Recruiter shortcuts: keep them independent of the desktop search/filter. */
+.desktop-identity .portfolio-brand {
+  margin: 0 0 10px;
+  color: #bfd1ff;
+  font: 600 0.75rem/1.5 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.desktop-identity #portfolio-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.desktop-identity .portfolio-role {
+  margin: 10px 0 15px;
+  color: #e0e8ff;
+  font-size: clamp(0.95rem, 1.4vw, 1.22rem);
+}
+.portfolio-shortcuts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 auto 20px;
+}
+.portfolio-shortcuts button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #7588b7;
+  border-radius: 8px;
+  background: #162341;
+  color: #f4f7ff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.portfolio-shortcuts button.portfolio-primary { background: #b9d0ff; color: #0c1931; border-color: #b9d0ff; }
+.portfolio-shortcuts button:hover { box-shadow: 0 0 0 2px #9db8f5; }
+.project-source { display: inline-block; margin: 5px 0 12px; color: #c5d9ff; text-decoration: underline; text-underline-offset: 0.2em; }
+.project-source:focus-visible { outline: 2px solid #94d4ff; outline-offset: 4px; }

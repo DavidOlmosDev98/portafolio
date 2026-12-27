@@ -1,5 +1,19 @@
-/** Projects documented in the supplied CV. No project-specific dates or public URLs were provided. */
+/** Public sample and selected professional projects. */
+export const ORDER_API_REPOSITORY = "https://github.com/DavidOlmos10/order-management-api";
 export const PROJECTS = [
+  {
+    id: "order-management-api",
+    title: "Order Management API",
+    company: "David Olmos",
+    category: "Public backend project",
+    summary: "A Java 21 and Spring Boot API that syncs external orders and provides fuzzy search.",
+    contributions: [
+      "Used ports and adapters to separate business logic from MongoDB and external services.",
+      "Documented the REST API with OpenAPI and tested order search behavior.",
+    ],
+    technologies: ["Java 21", "Spring Boot", "MongoDB", "OpenAPI", "JUnit"],
+    metric: null,
+  },
   {
     "id": "sppi",
     "title": "SPPI Enterprise Modernization",

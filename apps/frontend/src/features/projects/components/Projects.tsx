@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Boxes, ChevronDown, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/core/i18n/LanguageProvider";
-import { PROJECTS, type ProjectId } from "../data/projects";
+import { ORDER_API_REPOSITORY, PROJECTS, type ProjectId } from "../data/projects";
 
 export function Projects({ initialProjectId }: { initialProjectId?: ProjectId }) {
   const { t } = useLanguage();
@@ -12,8 +12,8 @@ export function Projects({ initialProjectId }: { initialProjectId?: ProjectId })
   return <section className="projects-view" aria-label={t("Project portfolio")}>
     <div className="projects-intro">
       <span className="projects-eyebrow"><Boxes size={16} aria-hidden="true" />{t("Selected work")}</span>
-      <h3>{t("Enterprise applications, built in practice.")}</h3>
-      <p>{t("Explore projects from my professional experience and engineering training.")}</p>
+      <h3>{t("Backend projects and enterprise experience.")}</h3>
+      <p>{t("Explore a public code sample and selected projects from my professional experience.")}</p>
     </div>
     <div className="project-cards">
       {PROJECTS.map((project, index) => <article key={project.id} className={`project-card ${expanded === project.id ? "is-expanded" : ""}`}>
@@ -21,6 +21,7 @@ export function Projects({ initialProjectId }: { initialProjectId?: ProjectId })
         <h4>{t(project.title)}</h4>
         <p className="project-company">{project.company}</p>
         <p className="project-summary">{t(project.summary)}</p>
+        {project.id === "order-management-api" && <a className="project-source" href={ORDER_API_REPOSITORY} target="_blank" rel="noopener noreferrer">{t("View source on GitHub")} ↗</a>}
         {project.metric && <p className="project-metric"><TrendingUp size={16} aria-hidden="true" />{t(project.metric)}</p>}
         <button className="project-expand" aria-label={`${t("Explore project")}: ${t(project.title)}`} aria-expanded={expanded === project.id} aria-controls={`project-${project.id}`} onClick={() => setExpanded(expanded === project.id ? null : project.id)}>
           {t("Explore project")}<ChevronDown size={16} aria-hidden="true" />
